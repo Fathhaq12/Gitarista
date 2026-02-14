@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu, Cintaku 💖</title>
+    <style>
+      :root {
+        --bg1: #1f1023;
+        --bg2: #451a3d;
+        --bg3: #ff4d8d;
+        --text: #fff4fa;
+        --card: rgba(255, 255, 255, 0.12);
+        --line: rgba(255, 255, 255, 0.25);
+        --accent: #ffd1e6;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 20% 20%, #5a1f4f 0%, transparent 35%),
+          radial-gradient(circle at 80% 10%, #8f2758 0%, transparent 35%),
+          linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .stars,
+      .hearts,
+      .flowers {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .stars::before,
+      .stars::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(
+            2px 2px at 10% 20%,
+            rgba(255, 255, 255, 0.7) 40%,
+            transparent 50%
+          ),
+          radial-gradient(
+            2px 2px at 35% 70%,
+            rgba(255, 255, 255, 0.7) 40%,
+            transparent 50%
+          ),
+          radial-gradient(
+            2px 2px at 75% 25%,
+            rgba(255, 255, 255, 0.8) 40%,
+            transparent 50%
+          ),
+          radial-gradient(
+            2px 2px at 90% 80%,
+            rgba(255, 255, 255, 0.75) 40%,
+            transparent 50%
+          );
+        animation: twinkle 6s ease-in-out infinite alternate;
+        opacity: 0.6;
+      }
+
+      .stars::after {
+        transform: scale(1.2);
+        animation-duration: 10s;
+        opacity: 0.35;
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.3;
+        }
+        to {
+          opacity: 0.8;
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        width: min(980px, 92%);
+        margin: 0 auto;
+        padding: 42px 0 60px;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 30px 20px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .hero h1 {
+        font-size: clamp(1.8rem, 4vw, 3.1rem);
+        margin-bottom: 12px;
+        letter-spacing: 0.6px;
+      }
+
+      .hero p {
+        max-width: 720px;
+        margin: 0 auto;
+        line-height: 1.7;
+        color: #ffe7f3;
+      }
+
+      .pulse-heart {
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        display: inline-block;
+        margin: 8px 0 15px;
+        animation: pulse 1.15s ease-in-out infinite;
+        filter: drop-shadow(0 0 14px rgba(255, 80, 140, 0.7));
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.22);
+        }
+      }
+
+      .btn-wrap {
+        margin-top: 24px;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .btn-main {
+        background: linear-gradient(130deg, #ff6aa7, #ff3f84);
+        color: white;
+        box-shadow: 0 10px 20px rgba(255, 80, 140, 0.35);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffe5f1;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      .grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        background: var(--card);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .card h3 {
+        margin-bottom: 8px;
+        color: var(--accent);
+        font-size: 1.08rem;
+      }
+
+      .card p {
+        line-height: 1.65;
+        color: #fff0f6;
+        font-size: 0.98rem;
+      }
+
+      .timeline {
+        margin-top: 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .timeline h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .line-item {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      }
+
+      .line-item:last-child {
+        border-bottom: none;
+      }
+
+      .line-item .date {
+        color: #ffd9ea;
+        font-weight: 600;
+        font-size: 0.94rem;
+      }
+
+      .envelope {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .love-ideas {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .love-ideas h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .idea-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .idea-card {
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 14px;
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .idea-card h3 {
+        font-size: 1rem;
+        color: #ffe2ef;
+        margin-bottom: 6px;
+      }
+
+      .idea-card p {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: #ffeef6;
+      }
+
+      .coupon-list {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+
+      .coupon {
+        border: 1px dashed rgba(255, 255, 255, 0.42);
+        border-radius: 14px;
+        padding: 11px 12px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.9rem;
+      }
+
+      .random-love {
+        margin-top: 14px;
+        text-align: center;
+      }
+
+      .random-love button {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff2f8;
+      }
+
+      .random-text {
+        margin-top: 10px;
+        min-height: 48px;
+        line-height: 1.6;
+        color: #ffe2ef;
+        font-size: 0.95rem;
+      }
+
+      .photo-section {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .photo-section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+      }
+
+      .photo-card {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+        transition: transform 0.25s ease;
+      }
+
+      .photo-card:hover img {
+        transform: scale(1.02);
+      }
+
+      .photo-card p {
+        margin-top: 8px;
+        font-size: 0.92rem;
+        color: #ffe5f1;
+      }
+
+      .photo-tip {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: #ffd5e8;
+        opacity: 0.9;
+      }
+
+      .envelope-head {
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .letter {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.7s ease;
+        padding: 0 16px;
+      }
+
+      .letter.open {
+        max-height: 420px;
+        padding: 14px 16px 18px;
+      }
+
+      .letter p {
+        line-height: 1.85;
+        color: #fff4fa;
+      }
+
+      .footer-note {
+        margin-top: 26px;
+        text-align: center;
+        font-size: 0.95rem;
+        color: #ffd8e9;
+        opacity: 0.95;
+      }
+
+      .big-message {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(14, 5, 16, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 4;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .big-message.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .big-message .inner {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 24px;
+        width: min(620px, 92%);
+      }
+
+      .big-message h2 {
+        font-size: clamp(1.4rem, 3vw, 2.3rem);
+        margin-bottom: 8px;
+      }
+
+      .floating-heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 16px;
+        animation: rise linear forwards;
+        opacity: 0.85;
+        filter: drop-shadow(0 0 6px rgba(255, 130, 180, 0.5));
+      }
+
+      .music-control {
+        position: fixed;
+        right: 16px;
+        top: 16px;
+        z-index: 6;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(25, 8, 30, 0.55);
+        color: #ffe7f3;
+        backdrop-filter: blur(6px);
+      }
+
+      .flower-special {
+        margin-top: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.09);
+        padding: 12px 14px;
+      }
+
+      .flower-special p {
+        text-align: center;
+        color: #ffe4f1;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .flower-special .bouquet {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 14px;
+        display: block;
+        margin: 0 auto 8px;
+        filter: drop-shadow(0 0 6px rgba(255, 168, 196, 0.5));
+      }
+
+      .flower-trigger {
+        margin-top: 10px;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff0f8;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .floating-flower {
+        position: absolute;
+        bottom: -24px;
+        opacity: 0.85;
+        animation: riseFlower linear forwards;
+        filter: drop-shadow(0 0 6px rgba(255, 170, 200, 0.35));
+      }
+
+      .big-flower-pop {
+        position: fixed;
+        inset: 0;
+        z-index: 7;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.5);
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .big-flower-pop.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .big-flower-pop img {
+        width: clamp(170px, 38vw, 360px);
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        filter: drop-shadow(0 0 22px rgba(255, 143, 191, 0.65));
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(0) scale(0.8);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-105vh) scale(1.35);
+          opacity: 0;
+        }
+      }
+
+      @keyframes riseFlower {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(0.85);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-106vh) rotate(14deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          width: min(980px, 94%);
+          padding: 20px 0 38px;
+        }
+
+        .hero {
+          padding: 22px 14px;
+          border-radius: 18px;
+        }
+
+        .photo-card img {
+          height: 220px;
+        }
+
+        .music-control {
+          top: auto;
+          bottom: 12px;
+          right: 12px;
+          font-size: 0.85rem;
+          padding: 10px 14px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .line-item {
+          grid-template-columns: 1fr;
+        }
+
+        .btn-wrap {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .btn-wrap button {
+          width: 100%;
+        }
+
+        .grid,
+        .photo-grid,
+        .idea-grid,
+        .coupon-list {
+          grid-template-columns: 1fr;
+        }
+
+        .envelope-head {
+          flex-direction: column;
+          gap: 6px;
+          align-items: flex-start;
+        }
+
+        .photo-card img {
+          height: 200px;
+        }
+
+        .random-text {
+          min-height: 64px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="flowers" id="flowers"></div>
+    <button class="music-control" id="musicBtn" type="button">
+      ▶ Putar lagu
+    </button>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="backsound.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="container">
+      <section class="hero">
+        <h1>Happy Valentine, Sayangku 💘</h1>
+        <div class="pulse-heart">❤</div>
+        <p>
+          Untuk orang paling spesial di hidupku: terima kasih sudah hadir,
+          memberi warna, dan membuat hari-hariku jauh lebih indah. Website kecil
+          ini aku buat khusus untukmu.
+        </p>
+
+        <div class="btn-wrap">
+          <button class="btn-main" id="surpriseBtn">
+            Klik untuk kejutan 🎁
+          </button>
+          <button class="btn-ghost" id="letterBtn">
+            Buka surat cintaku 💌
+          </button>
+        </div>
+
+        <div class="flower-special">
+          <p>
+            <img
+              class="bouquet"
+              src="images.jpg"
+              alt="Bunga spesial Valentine"
+            />
+            Ini bunga spesial Valentine untuk kamu, cintaku.
+          </p>
+          <div class="btn-wrap" style="margin-top: 10px">
+            <button class="flower-trigger" id="flowerBtn" type="button">
+              Klik bunga spesial 🌸
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Alasan aku sayang kamu">
+        <article class="card">
+          <h3>Kamu adalah rumah</h3>
+          <p>
+            Aku selalu tenang saat ngobrol sama kamu. Di tengah sibuknya dunia,
+            kamu tetap jadi tempat ternyaman.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Senyummu itu candu</h3>
+          <p>
+            Senyummu punya kekuatan ajaib: hari buruk langsung jadi lebih ringan
+            dan aku jadi semangat lagi.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Terbaik versimu</h3>
+          <p>
+            Aku suka caramu berjuang, caramu peduli, dan caramu jadi diri
+            sendiri. Itu yang bikin aku jatuh hati setiap hari.
+          </p>
+        </article>
+      </section>
+
+      <section class="photo-section" aria-label="Galeri foto kita">
+        <h2>Galeri Kita 📸💞</h2>
+        <div class="photo-grid">
+          <figure class="photo-card">
+            <img src="foto1.jpeg" alt="Foto kamu dan pacar 1" />
+            <p>Momen bahagia kita yang selalu bikin aku senyum.</p>
+          </figure>
+          <figure class="photo-card">
+            <img src="foto2.jpeg" alt="Foto kamu dan pacar 2" />
+            <p>Satu foto, seribu cerita tentang kita.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="love-ideas" aria-label="Ide romantis tambahan">
+        <h2>Kata-Kata Hari Ini💡💗</h2>
+        <div class="random-love">
+          <button id="randomLoveBtn" type="button">
+            Kasih aku kalimat manis ✨
+          </button>
+          <p class="random-text" id="randomLoveText">
+            Klik tombolnya, nanti muncul kalimat manis acak untuk pacar kamu.
+          </p>
+        </div>
+      </section>
+
+      <section class="envelope">
+        <div class="envelope-head">
+          <strong>Surat Cinta Rahasia 💌</strong>
+          <span style="opacity: 0.82; font-size: 0.92rem"
+            >klik tombol untuk membuka</span
+          >
+        </div>
+        <div class="letter" id="letter">
+          <p>
+            Hai cinta, <br /><br />
+            Aku mungkin nggak selalu sempurna, tapi aku selalu bersyukur bisa
+            punya kamu. Terima kasih untuk setiap pelukan, perhatian kecil, dan
+            kesabaranmu menghadapi aku. Kamu bukan cuma pacarku, kamu juga teman
+            terbaik dalam hidupku.
+            <br /><br />
+            Semoga kita terus tumbuh bersama, melewati banyak hal bareng, dan
+            suatu hari menertawakan semua perjalanan ini sambil bilang, “untung
+            dulu kita bertemu dan bertahan hingga saat ini.”
+            <br /><br />
+            Aku sayang kamu, hari ini, besok, dan seterusnya. ❤️
+          </p>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Dibuat dengan cinta oleh:
+        <strong>Pacarmu yang paling kangen kamu</strong> 💞
+      </p>
+    </div>
+
+    <div class="big-flower-pop" id="bigFlower" aria-hidden="true">
+      <img src="images.jpg" alt="Bunga besar spesial Valentine" />
+    </div>
+
+    <div
+      class="big-message"
+      id="bigMessage"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pesan Valentine"
+    >
+      <div class="inner">
+        <h2>Will you be my forever Valentine? 💍💖</h2>
+        <p style="margin: 10px 0 16px; line-height: 1.7; color: #ffe9f4">
+          Kalau iya, peluk aku lama-lama ya. Kalau kangen, telpon aku kapanpun
+          ✨
+        </p>
+        <button class="btn-main" id="closeMessage">
+          Aku juga sayang kamu ❤️
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const heartsContainer = document.getElementById("hearts");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const letterBtn = document.getElementById("letterBtn");
+      const letter = document.getElementById("letter");
+      const bigMessage = document.getElementById("bigMessage");
+      const closeMessage = document.getElementById("closeMessage");
+      const musicBtn = document.getElementById("musicBtn");
+      const bgMusic = document.getElementById("bgMusic");
+      const flowersContainer = document.getElementById("flowers");
+      const flowerBtn = document.getElementById("flowerBtn");
+      const bigFlower = document.getElementById("bigFlower");
+      const randomLoveBtn = document.getElementById("randomLoveBtn");
+      const randomLoveText = document.getElementById("randomLoveText");
+
+      let musicStarted = false;
+
+      async function playMusic() {
+        try {
+          await bgMusic.play();
+          musicBtn.textContent = "⏸ Pause lagu";
+          musicStarted = true;
+        } catch (error) {
+          musicBtn.textContent = "▶ Putar lagu";
+        }
+      }
+
+      function pauseMusic() {
+        bgMusic.pause();
+        musicBtn.textContent = "▶ Putar lagu";
+      }
+
+      musicBtn.addEventListener("click", async () => {
+        if (bgMusic.paused) {
+          await playMusic();
+        } else {
+          pauseMusic();
+        }
+      });
+
+      document.body.addEventListener(
+        "click",
+        async () => {
+          if (!musicStarted && bgMusic.paused) {
+            await playMusic();
+          }
+        },
+        { once: true },
+      );
+
+      function spawnHeart() {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = Math.random() > 0.5 ? "❤" : "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+        heart.style.fontSize = 12 + Math.random() * 24 + "px";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 9000);
+      }
+
+      function spawnFlower() {
+        const flower = document.createElement("div");
+        const flowers = ["🌹", "🌷", "🌸", "💐"];
+        flower.className = "floating-flower";
+        flower.textContent =
+          flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = 6 + Math.random() * 4 + "s";
+        flower.style.fontSize = 14 + Math.random() * 20 + "px";
+        flowersContainer.appendChild(flower);
+        setTimeout(() => flower.remove(), 11000);
+      }
+
+      setInterval(spawnHeart, 450);
+      setInterval(spawnFlower, 1400);
+
+      function showBigFlower() {
+        bigFlower.classList.add("show");
+        setTimeout(() => {
+          bigFlower.classList.remove("show");
+        }, 2200);
+      }
+
+      flowerBtn.addEventListener("click", () => {
+        showBigFlower();
+      });
+
+      const sweetMessages = [
+        "Kalau dunia ribut, aku tetap milih pulang ke kamu.",
+        "Terima kasih sudah jadi alasan aku semangat setiap hari.",
+        "Aku suka semua versi kamu, terutama saat kamu jadi diri sendiri.",
+        "Kita mungkin nggak sempurna, tapi kita saling melengkapi.",
+        "Hari ini indah, tapi lebih indah karena ada kamu.",
+        "Terima kasih sudah jadi alasan aku tersenyum hari ini, kemarin, dan semoga selamanya.",
+        "Mencintaimu itu seperti bernapas; aku tidak merencanakannya, aku hanya melakukannya karena aku butuh itu untuk hidup.",
+        "Kamu adalah alasan aku percaya pada cinta yang nyata.",
+        "Setiap hari bersamamu adalah petualangan yang aku syukuri.",
+        "Aku mungkin bukan yang terbaik, tapi aku akan selalu berusaha jadi yang terbaik untuk kamu.",
+        "I look at you and see the rest of my life in front of my eyes.",
+      ];
+
+      randomLoveBtn.addEventListener("click", () => {
+        const picked =
+          sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+        randomLoveText.textContent = picked;
+      });
+
+      letterBtn.addEventListener("click", () => {
+        letter.classList.toggle("open");
+        letterBtn.textContent = letter.classList.contains("open")
+          ? "Tutup surat 💌"
+          : "Buka surat cintaku 💌";
+      });
+
+      surpriseBtn.addEventListener("click", () => {
+        bigMessage.classList.add("show");
+        for (let i = 0; i < 30; i++) {
+          setTimeout(spawnHeart, i * 70);
+        }
+      });
+
+      closeMessage.addEventListener("click", () => {
+        bigMessage.classList.remove("show");
+      });
+
+      bigMessage.addEventListener("click", (event) => {
+        if (event.target === bigMessage) {
+          bigMessage.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>
